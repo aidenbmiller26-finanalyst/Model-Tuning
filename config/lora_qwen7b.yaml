@@ -1,0 +1,27 @@
+# mlx_lm.lora config. Run: uv run python -m mlx_lm lora --config config/lora_qwen7b.yaml
+# Tuned for a SMALL dataset (~100 pairs) on a 16 GB M4. Memory knobs are called out.
+
+model: "mlx-community/Qwen2.5-7B-Instruct-4bit"   # 3B fallback: Qwen2.5-3B-Instruct-4bit
+train: true
+data: "data/mlx"          # expects train.jsonl / valid.jsonl / test.jsonl
+adapter_path: "adapters"
+fine_tune_type: "lora"
+
+# --- schedule (small data => few hundred iters, watch valid loss for overfit) ---
+iters: 300
+learning_rate: 1.0e-4
+batch_size: 1             # MEMORY KNOB: keep at 1 on 16 GB
+steps_per_report: 10
+steps_per_eval: 50        # report valid loss often so you can early-stop
+val_batches: 25
+save_every: 100
+max_seq_length: 2048      # MEMORY KNOB: lower to 1024 if OOM
+grad_checkpoint: true     # MEMORY KNOB: trades compute for memory; keep on
+seed: 0
+
+# --- LoRA params: a small task needs only a light adapter ---
+num_layers: 16            # MEMORY KNOB: number of top layers to apply LoRA to (-1 = all)
+lora_parameters:
+  rank: 8
+  scale: 20.0             # alpha-equivalent
+  dropout: 0.05

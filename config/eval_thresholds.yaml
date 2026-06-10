@@ -1,0 +1,25 @@
+# Pre-registered eval bar. Set BEFORE training and do not move it to fit results.
+# Used by src/eval/run_eval.py to render pass/fail and the go/no-go gate.
+
+# --- Deterministic metrics (src/eval/metrics.py) ---
+format_adherence_min: 0.95      # fraction of outputs with all required sections + length ok
+hallucinated_number_rate_max: 0.02  # fraction of numbers in output NOT grounded in the pack
+
+# --- LLM-as-judge (src/eval/judge.py), Claude rubric, 1-5 per axis ---
+judge_min_mean: 3.8             # mean over {style, coherence, insight, grounding}
+
+# --- Comparative bar (the "beat both" rule) ---
+# Fine-tuned model must clearly beat the base model on the task...
+winrate_vs_base_min: 0.60       # judge pairwise win-rate of tuned vs base Qwen
+# ...and be at least competitive with Claude, so local+free+fast wins overall.
+winrate_vs_frontier_min: 0.45   # judge pairwise win-rate of tuned vs Claude (ties count as 0.5)
+
+# --- Baseline gate (src/baselines.py) ---
+# If the *base Qwen, prompted* already meets these, DO NOT fine-tune.
+gate_format_adherence_min: 0.95
+gate_hallucinated_number_rate_max: 0.02
+gate_judge_min_mean: 3.8
+
+# Model ids for the comparative arms.
+frontier_model: "claude-sonnet-4-6"   # realistic deploy-target frontier baseline
+judge_model: "claude-opus-4-8"        # strong judge

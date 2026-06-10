@@ -1,0 +1,92 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# uv / pip
+# NOTE: uv.lock IS committed for reproducible installs — do not ignore it.
+pip-wheel-metadata/
+
+# ---------------------------------------------------------------------------
+# Build / compiled outputs
+# ---------------------------------------------------------------------------
+build/
+dist/
+*.so
+*.exe
+*.dll
+*.class
+
+# ---------------------------------------------------------------------------
+# Model & data artifacts (regenerated; large; not source)
+# NOTE: .gitignore has no inline comments — keep patterns on their own lines.
+# ---------------------------------------------------------------------------
+# trained LoRA adapters
+adapters/
+# mlx_lm.fuse output
+fused_model/
+*.safetensors
+*.gguf
+.cache/
+# raw API dumps
+data/raw/
+# generated train/valid/test splits
+data/mlx/*.jsonl
+# regenerated eval predictions / scorecards
+reports/*.json
+reports/*.md
+
+# Curated, human-authored data IS source — keep it:
+!data/input_packs/*.json
+!data/pairs/*.jsonl
+
+# ---------------------------------------------------------------------------
+# Databases
+# ---------------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+
+# ---------------------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------------------
+*.log
+
+# ---------------------------------------------------------------------------
+# Secrets
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------------
+# IDE / editor
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# OS
+# ---------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+desktop.ini

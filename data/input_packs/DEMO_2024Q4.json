@@ -1,0 +1,41 @@
+{
+  "ticker": "DEMO",
+  "company": "Demo Industries Inc.",
+  "period": "2024 Q4",
+  "currency": "USD",
+  "unit": "USD millions",
+  "metrics": {
+    "Revenue": {
+      "value": 1240,
+      "prior_year_value": 1118
+    },
+    "Gross Profit": {
+      "value": 545,
+      "prior_year_value": 470
+    },
+    "Operating Income": {
+      "value": 232,
+      "prior_year_value": 205
+    },
+    "Net Income": {
+      "value": 181,
+      "prior_year_value": 150
+    },
+    "Diluted EPS": {
+      "value": 1.42,
+      "prior_year_value": 1.18
+    }
+  },
+  "segments": {
+    "Cloud": {
+      "value": 690,
+      "prior_year_value": 560
+    },
+    "Hardware": {
+      "value": 550,
+      "prior_year_value": 558
+    }
+  },
+  "notes": "Cloud growth offset flat hardware; FX a modest headwind.",
+  "_source": "demo"
+}

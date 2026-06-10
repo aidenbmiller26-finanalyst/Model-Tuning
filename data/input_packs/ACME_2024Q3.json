@@ -1,0 +1,32 @@
+{
+  "ticker": "ACME",
+  "company": "Acme Foods Corp.",
+  "period": "2024 Q3",
+  "currency": "USD",
+  "unit": "USD millions",
+  "metrics": {
+    "Revenue": {
+      "value": 3820,
+      "prior_year_value": 3960
+    },
+    "Gross Profit": {
+      "value": 1190,
+      "prior_year_value": 1290
+    },
+    "Operating Income": {
+      "value": 410,
+      "prior_year_value": 505
+    },
+    "Net Income": {
+      "value": 295,
+      "prior_year_value": 372
+    },
+    "Diluted EPS": {
+      "value": 0.88,
+      "prior_year_value": 1.1
+    }
+  },
+  "segments": {},
+  "notes": "Volume soft on price elasticity; input-cost inflation easing.",
+  "_source": "demo"
+}

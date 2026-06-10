@@ -1,0 +1,20 @@
+[project]
+name = "fin-analyst-tune"
+version = "0.1.0"
+description = "Local MLX QLoRA fine-tune of a narrow financial-analyst report/commentary model, with a pre-registered eval gate that benchmarks against the base model and Claude."
+requires-python = ">=3.12"
+dependencies = [
+    "mlx>=0.21",
+    "mlx-lm>=0.21",
+    "pyyaml>=6.0",
+    "requests>=2.31",
+    "pandas>=2.2",
+    "anthropic>=0.40",
+]
+
+[project.optional-dependencies]
+# yfinance is a convenience fallback; SEC EDGAR is the primary, key-free source.
+data = ["yfinance>=0.2.40"]
+
+[tool.setuptools]
+packages = ["src", "src.eval"]
